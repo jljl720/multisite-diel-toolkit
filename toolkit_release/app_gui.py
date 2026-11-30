@@ -19,7 +19,7 @@ from PyQt5.QtWidgets import (
 REQUIRED = ["site_id_std", "date", "hour", "candidate_label_richness"]
 OPTIONAL = ["site_name_raw", "longitude", "latitude", "effort_verified"]
 APP_DIR = Path(__file__).resolve().parent
-PROJECT = APP_DIR.parent
+PROJECT = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else APP_DIR.parent
 ENGINE = PROJECT / "pipelines" / "paper_network" / "code"
 if str(ENGINE) not in sys.path:
     sys.path.insert(0, str(ENGINE))
