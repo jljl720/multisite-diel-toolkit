@@ -49,7 +49,8 @@ The build includes the application, its runtime and the Gothenburg worked exampl
 Use a comma-separated UTF-8 file with `site_id_std`, `date` (local calendar date), `hour` (0–23), and `candidate_label_richness` (positive integer). Each row describes one site-hour with an exported positive detection. Recording-effort records provide the basis for interpreting coverage outside those rows.
 
 - **Public example**. The eight-site Gothenburg hourly subset and the paired teaching files are included under `data/public/gothenburg/`. Their source, preparation and CC BY 4.0 attribution accompany the files. [Gothenburg data documentation](data/public/gothenburg/SOURCE_AND_LICENSE.md)
-- **Other monitoring data**. Select a compatible site-hour CSV to fit curves, predict at specified targets or run the toolkit’s validation protocol. To reproduce reported study results, follow the study’s data and code availability statement and its analysis scripts.
+- **Other monitoring data**. Select a compatible site-hour CSV to fit curves, predict at specified targets or run the toolkit’s validation protocol.
+- **Shanghai study data**. The Shanghai analysis inputs are supplied separately in the study’s reproducibility package. See the study’s data and code availability statement for access details.
 
 ## Source
 

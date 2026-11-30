@@ -49,7 +49,11 @@ The summary averages RMSE, MAE and bias across paired site tasks for each condit
 
 ## 5. Use your own monitoring records
 
-Prepare the site-hour CSV as described in Section 2 and select it in **Analysis file (CSV)**. Choose **Fit and predict targets** for reference curves or predictions at specified site-hours. Choose **Validate application pathways (own CSV)** to apply the validation protocol in Section 4. For replication of a specific study, follow its data and code availability statement and use the corresponding analysis scripts, preprocessing and validation settings.
+Prepare the site-hour CSV as described in Section 2 and select it in **Analysis file (CSV)**. Choose **Fit and predict targets** for reference curves or predictions at specified site-hours. Choose **Validate application pathways (own CSV)** to apply the validation protocol in Section 4.
+
+### Shanghai study input
+
+See the study’s data and code availability statement for access to the Shanghai reproducibility package. In **Analysis file (CSV)**, select `data/shanghai/community_hour.csv` from that package. To reproduce the reported Shanghai results, use the analysis scripts and settings supplied with the package.
 
 ## 6. Read the outputs
 
