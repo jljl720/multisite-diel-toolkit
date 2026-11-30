@@ -27,29 +27,29 @@ To score a custom set of targets, set aside observed rows with the desired time-
 4. Select **Check Input** and inspect the row count, required fields and site coverage. Then select **Run Analysis**. The example uses 3,104 training rows and 32 held-out observations.
 5. Open `curves.png` to view the conditional curves and `target_validation.csv` to compare paired prediction errors.
 
-Command-line equivalent in the same environment:
+To run the example from a source checkout, use the virtual environment created in the [README](README.md).
 
 ```powershell
-python pipelines/paper_network/code/toolkit.py data/public/gothenburg/acoustic_hour_demo_train.csv --targets data/public/gothenburg/acoustic_hour_demo_targets.csv --target-truth data/public/gothenburg/acoustic_hour_demo_truth.csv --output runs/demo --bootstrap 0 --validation none
+.\.venv\Scripts\python.exe pipelines/paper_network/code/toolkit.py data/public/gothenburg/acoustic_hour_demo_train.csv --targets data/public/gothenburg/acoustic_hour_demo_targets.csv --target-truth data/public/gothenburg/acoustic_hour_demo_truth.csv --output runs/demo --bootstrap 0 --validation none
 ```
 
 ## 4. Evaluate the two application pathways
 
-For the published-data example select **Paper Gothenburg: two application pathways** and use `data/public/gothenburg/acoustic_hour_subset.csv`. Retain the file as supplied for the example's checksum check. For other data, select **Validate application pathways (own CSV)**.
+For the Gothenburg worked example, select **Paper Gothenburg: two application pathways** and use `data/public/gothenburg/acoustic_hour_subset.csv`. Retain the file as supplied for the example's checksum check. For other data, select **Validate application pathways (own CSV)**.
 
 1. **Existing-network thinning**. The toolkit holds out each site's third recorded date in each group of five. Training-row removal levels are 0%, 50%, 90% and 95%, with three fixed replicates and a common test set. Within a replicate the thinner training sets are nested.
-2. **New-site calibration**. The toolkit fits a reference network of up to seven other sites, together with local calibration rows from each target site. Calibration budgets are 1, 3, 7, 14 and all available training dates. It evaluates all available calibration hours and a second condition that excludes local hours 04:00–07:59. The protocol keeps target-site test responses for scoring and permits contemporaneous records from the reference sites.
+2. **New-site calibration**. The toolkit selects up to seven reference sites in site identifier order and fits their data together with local calibration rows from each target site. Calibration budgets are 1, 3, 7, 14 and all available training dates. The first condition uses all available local calibration hours. The second excludes 04:00–07:59 from local calibration. For user data, the toolkit records a task as unavailable when the requested number of local training dates exceeds the available dates. The protocol keeps target-site test responses for scoring and permits contemporaneous records from the reference sites.
 
 The summary averages RMSE, MAE and bias across paired site tasks for each condition. Compare the joint model with periodic linear interpolation, the site mean and the site median. Use the coverage table to see the number of scored tasks at each condition and the split audit to see the calibration rows and their clock-hour support.
 
 ```powershell
-python pipelines/paper_network/code/gothenburg_validation.py data/public/gothenburg/acoustic_hour_subset.csv --protocol gothenburg --output runs/gothenburg
-python pipelines/paper_network/code/gothenburg_validation.py path/to/observed.csv --protocol own --output runs/own
+.\.venv\Scripts\python.exe pipelines/paper_network/code/gothenburg_validation.py data/public/gothenburg/acoustic_hour_subset.csv --protocol gothenburg --output runs/gothenburg
+.\.venv\Scripts\python.exe pipelines/paper_network/code/gothenburg_validation.py path/to/observed.csv --protocol own --output runs/own
 ```
 
-## 5. Use Shanghai review inputs
+## 5. Use your own monitoring records
 
-Extract the journal's review archive locally. In **Analysis file (CSV)**, select its `data/shanghai/community_hour.csv` (6,127 rows from ten sites). The curve mode reads this file directly. The toolkit pathway mode also accepts the same file and applies the fixed-test protocol in Section 4 to the dates provided. For the manuscript's Shanghai pathway and masking protocols, use the review archive's own entry points and its documented analysis-date preparation. Keep Shanghai input files and their outputs in the approved review workspace.
+Prepare the site-hour CSV as described in Section 2 and select it in **Analysis file (CSV)**. Choose **Fit and predict targets** for reference curves or predictions at specified site-hours. Choose **Validate application pathways (own CSV)** to apply the validation protocol in Section 4. For replication of a specific study, follow its data and code availability statement and use the corresponding analysis scripts, preprocessing and validation settings.
 
 ## 6. Read the outputs
 
